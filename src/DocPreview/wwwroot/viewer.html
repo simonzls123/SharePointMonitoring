@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!--DOCPREVIEW_BOOTSTRAP-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档预览 · DocPreview</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="dp-bar">
+  <div class="dp-title">
+    <span class="dp-name" id="fileName" title="">加载中…</span>
+    <span id="badges"></span>
+  </div>
+
+  <div class="dp-group dp-hide-sm" id="navGroup" style="display:none">
+    <button class="dp-btn" id="prevBtn" title="上一页 (PageUp)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="dp-pageinfo" id="pageInfo">– / –</span>
+    <button class="dp-btn" id="nextBtn" title="下一页 (PageDown)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="dp-group" id="zoomGroup">
+    <button class="dp-btn" id="zoomOut" title="缩小 (Ctrl -)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 8h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <span class="dp-pct" id="zoomPct">100%</span>
+    <button class="dp-btn" id="zoomIn" title="放大 (Ctrl +)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4v8M4 8h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="dp-btn" id="fitWidth" title="适应宽度">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4v8M14 4v8M4.5 8h7M6 6.2 4.3 8 6 9.8M10 6.2 11.7 8 10 9.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="dp-btn" id="fitPage" title="适应页面">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.4" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="dp-spacer"></div>
+
+  <button class="dp-btn" id="findBtn" title="查找 (Ctrl+F)">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="m10.4 10.4 2.6 2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="dp-hide-sm">查找</span>
+  </button>
+  <button class="dp-btn" id="dlBtn" title="下载原文件">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2M5.2 7.2 8 10l2.8-2.8M3 12.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="dp-hide-sm">下载</span>
+  </button>
+  <button class="dp-btn primary" id="editBtn" style="display:none" title="编辑文档">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.2 2.6a1.6 1.6 0 0 1 2.2 2.2l-7 7-2.8.6.6-2.8 7-7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    编辑
+  </button>
+  <button class="dp-btn" id="fullBtn" title="全屏">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2.8H2.8V6M10 2.8h3.2V6M6 13.2H2.8V10M10 13.2h3.2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<main class="dp-stage" id="stage">
+  <div class="dp-host" id="host"></div>
+
+  <div class="dp-find" id="findBar">
+    <input id="findInput" type="search" placeholder="查找内容，回车下一个" autocomplete="off">
+    <span class="hits" id="findHits"></span>
+    <button class="dp-btn" id="findPrev" title="上一个 (Shift+Enter)">↑</button>
+    <button class="dp-btn" id="findNext" title="下一个 (Enter)">↓</button>
+    <button class="dp-btn" id="findClose" title="关闭 (Esc)">✕</button>
+  </div>
+
+  <div id="bannerHost"></div>
+
+  <div class="dp-overlay" id="overlay">
+    <div class="dp-card">
+      <div class="dp-spinner" id="spinner"></div>
+      <h2 id="ovTitle">正在准备文档…</h2>
+      <p id="ovText">服务端正在取回文件并做体检；旧版 Office 格式（.doc/.xls/.ppt）需要先转换，首次打开会慢一些。</p>
+      <div class="dp-progress"><i id="ovBar"></i></div>
+      <div class="dp-elapsed" id="ovElapsed">0.0 s</div>
+    </div>
+  </div>
+</main>
+
+<div class="dp-toast" id="toast"></div>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

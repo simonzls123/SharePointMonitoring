@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Monitoring.Domain\Monitoring.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EFCore.NamingConventions" Version="8.0.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.10" />
+    <!-- Override the old transitive native SQLite binary; verify sqlite_version in dependency tests. -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.10" />
+    <PackageReference Include="Azure.Identity" Version="1.11.4" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.61.3" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- 把编号 SQL 升级脚本嵌入程序集，供 SchemaMigrator 在生产 SQL Server 上有序、可追溯地应用 -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\sql\*.sql" Link="Sql\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!--
+    43_provision_agent_server_login.sql **不参与自动迁移**（2026-09-23 现场事故）：
+    它是"给某台 Agent 建 SQL 登录并绑定 server_node"的一次性开通脚本，里面
+      · 有占位口令 `<在此填写强口令>`（自动执行会建出弱口令登录）
+      · 写死 @AgentId / @ServerNodeId=69
+      · 还有 `USE [SharePointMonitoring];`（会把迁移连接的当前库切走，见 SchemaMigrator 注释）
+    应人工按需执行（tools\Run-OnSharePoint.ps1 + tools\Apply-SqlFileOnFarm.ps1），不要进自动迁移清单。
+  -->
+  <ItemGroup>
+    <EmbeddedResource Remove="..\..\sql\43_provision_agent_server_login.sql" />
+  </ItemGroup>
+
+</Project>

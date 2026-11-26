@@ -1,0 +1,90 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+artifacts/
+TestResults/
+*.trx
+*.coverage
+
+## Rider / VS
+.idea/
+
+## Node / 前端
+web/node_modules/
+web/dist/
+web/.vite/
+node_modules/
+
+## 前端编译产物（误用 tsc/vue-tsc 输出到源码目录时）
+web/src/**/*.js
+web/src/**/*.js.map
+web/vite.config.js
+web/vite.config.js.map
+
+## 本地数据与日志
+*.db
+*.db-shm
+*.db-wal
+logs/
+*.log
+*.out.log
+*.err.log
+spool/
+sql-spool/
+
+## 发布产物（含运行时 spool 样本，不得入库）
+publish/
+runtime/full-sp-flow-deploy/
+
+## 本地运行与验证产物（保留 runtime 根脚本及 sp-bootstrap 脚本）
+runtime/archive-store/
+runtime/agentA-sp/
+## 浏览器/UI 截图等一次性产物（精选后拷进 docs/prd-archive-agent/images/ 再入库）
+output/
+runtime/docgen/
+runtime/docgen-open-check.docx
+runtime/iis-real/
+runtime/iis-sample/
+runtime/manual-double-click-test/
+runtime/sp-sim/
+
+## 本机会话状态
+.reasonix/
+
+## 环境
+.env
+appsettings.Local.json
+tools/shot/node_modules/
+docs/images/*.db
+**/demo.db
+**/verify.db
+tests/.test-secrets.json
+
+# 预览引擎 wasm：构建时从 node_modules 复制（web/scripts/copy-ooxml-wasm.mjs），属派生产物
+web/public/ooxml/*.wasm
+
+# DocPreview 前端厂商产物：由 src/DocPreview/web/build.mjs 从 node_modules 复制，属派生产物
+src/DocPreview/wwwroot/vendor/
+
+## 本地凭据（绝不入库）
+.secrets/
+runtime/publish-*/
+
+# 预览压测用的大样本（本机生成，~50MB×4，不进仓库）
+web/public/samples-large/
+
+# 损坏样本（本机生成，仅验证用）
+web/public/samples-broken/
+
+# 修复副本（由测试/修复流程生成，仅本机验证用）
+web/public/samples-repaired/
+
+# 样式样本（本机生成，验证排版保真度）
+web/public/samples-styled/
+
+# Codex 本地配置
+.codex/
+

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "service": {
+    "taskName": "DocPreview-Gateway",
+    "bind": "0.0.0.0:8090",
+    "publicBaseUrl": "http://docpreview.example.local:8090"
+  },
+  "security": {
+    "caller": "archive",
+    "allowedHosts": [
+      "files.example.local",
+      "*.example.local"
+    ]
+  },
+  "documents": {
+    "editEnabled": true,
+    "maxBytes": 314572800
+  },
+  "ai": {
+    "enabled": false,
+    "provider": "dsh",
+    "baseUrl": "http://127.0.0.1:11434",
+    "model": "deepseek-v4-flash",
+    "dshNode": "node",
+    "dshEntry": "%APPDATA%\\npm\\node_modules\\@deepseek-ai\\dsh\\lib\\bin.js"
+  }
+}

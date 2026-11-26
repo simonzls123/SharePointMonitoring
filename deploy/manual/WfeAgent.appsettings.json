@@ -1,0 +1,68 @@
+{
+  "Agent": {
+    "AgentId": "<FILL_AGENT_ID>",
+    "ServerName": "<FILL_SERVER_NAME>",
+    "ServerRole": "WFE",
+    "CenterBaseUrl": "<CENTER_BASE_URL>",
+    "Token": "<FILL_AGENT_TOKEN>",
+    "IngestTransport": "SqlStoredProcedure",
+    "SqlConnectionString": "Server=<SQL_HOST>;Database=<MONITORING_DB>;User ID=<SQL_USER>;Password=<SQL_PASSWORD>;Encrypt=True;TrustServerCertificate=True",
+    "RequireSecureSqlTransport": true,
+    "RequireIntegratedSqlSecurity": false,
+    "SqlCommandTimeoutSeconds": 120,
+    "DeliveryIdleDelayMilliseconds": 250,
+    "ResourceLimits": {
+      "Enabled": true,
+      "MemoryHardLimitMb": 3072,
+      "MemorySoftLimitMb": 2816,
+      "CpuHardLimitPercent": 10,
+      "CpuSoftLimitPercent": 0,
+      "MonitorIntervalSeconds": 5,
+      "FailStartupIfCannotApply": true
+    },
+    "AgentSideAggregation": true,
+    "InitialIisLookbackDays": 3,
+    "InitialUlsLookbackDays": 3,
+    "BatchMaxLines": 5000,
+    "LogIdleDelayMilliseconds": 1000,
+    "LogDiscoveryIntervalSeconds": 10,
+    "CursorCheckpointIntervalSeconds": 5,
+    "SpoolMaxFiles": 0,
+    "SpoolMaxBytes": 0,
+    "SpoolMinFreeBytes": 5368709120,
+    "SpoolRecoveryBatchSize": 32,
+    "UploadOfflineRetrySeconds": 15,
+    "CollectIntervalSeconds": 60,
+    "StateCollectionIntervalSeconds": 300,
+    "CaptureProcessDumpOnAnomaly": false,
+    "ProcessDumpDirectory": "C:\\ProgramData\\SharePointMonitoring\\Agent\\dumps",
+    "ProcessDumpMaxPerDay": 3,
+    "IisLogDirectory": "C:\\inetpub\\logs\\LogFiles",
+    "IisLogRecursive": true,
+    "UlsLogDirectory": "C:\\Program Files\\Common Files\\Microsoft Shared\\Web Server Extensions\\16\\LOGS",
+    "ProcessActivity": {
+      "AllowCapture": false,
+      "SampleSeconds": 5,
+      "CaptureSeconds": 20,
+      "CooldownMinutes": 10,
+      "MaximumAutomaticPerHour": 4,
+      "MaximumCaptureSecondsPerHour": 120
+    },
+    "Modules": {
+      "Performance": { "Enabled": true, "AllowRemoteOverride": true },
+      "IisTraffic": { "Enabled": true, "AllowRemoteOverride": true },
+      "WindowsEventLog": { "Enabled": true, "AllowRemoteOverride": true },
+      "UlsErrors": { "Enabled": true, "AllowRemoteOverride": true },
+      "WindowsServices": { "Enabled": true, "AllowRemoteOverride": true },
+      "IisAppPools": { "Enabled": true, "AllowRemoteOverride": true },
+      "ProcessMonitoring": { "Enabled": true, "AllowRemoteOverride": true },
+      "ProcessActivity": { "Enabled": false, "AllowRemoteOverride": false }
+    }
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  }
+}

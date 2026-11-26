@@ -1,0 +1,61 @@
+{
+  "environmentName": "Contract-Test",
+  "environmentId": 9,
+  "centerBaseUrl": "https://monitor.contract.test:5000",
+  "monitoringSql": {
+    "server": "sql.contract.test",
+    "database": "SharePointMonitoring",
+    "trustServerCertificate": false
+  },
+  "serviceAccount": {
+    "username": "CONTOSO\\svc-monitoring"
+  },
+  "centerIis": {
+    "siteName": "SharePointMonitoring",
+    "poolName": "MonitoringCenterPool",
+    "protocol": "https",
+    "port": 5000,
+    "hostHeader": "monitor.contract.test",
+    "certificateThumbprint": "0123456789ABCDEF0123456789ABCDEF01234567",
+    "appPoolAccount": "CONTRACT\\svc-center"
+  },
+  "nodes": [
+    {
+      "name": "TEST-CENTER",
+      "address": "test-center.contract.test",
+      "roles": [
+        "Center",
+        "Worker"
+      ]
+    },
+    {
+      "name": "TEST-WFE",
+      "address": "test-wfe.contract.test",
+      "roles": [
+        "WfeAgent"
+      ],
+      "serverRole": "WFE"
+    },
+    {
+      "name": "TEST-SQLCOLL",
+      "address": "test-sqlcoll.contract.test",
+      "roles": [
+        "SqlCollector"
+      ],
+      "sqlAgentId": "SQLCOLLECTOR-CONTRACT",
+      "monitoredSqlServer": "dms.contract.test",
+      "monitoredSqlDatabase": "master"
+    },
+    {
+      "name": "TEST-FARM",
+      "address": "test-farm.contract.test",
+      "roles": [
+        "FarmInventory"
+      ],
+      "farmAgentId": "ACCESS-CONTRACT",
+      "siteUrls": [
+        "https://sharepoint.contract.test/"
+      ]
+    }
+  ]
+}

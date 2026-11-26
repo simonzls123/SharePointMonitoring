@@ -1,0 +1,20 @@
+import { createRequire } from "node:module"; import path from "node:path";
+const require = createRequire(import.meta.url);
+const repo = path.resolve(new URL(".", import.meta.url).pathname.slice(1), "..", "..", "..");
+const puppeteer = require(path.join(repo, "tools", "shot", "node_modules", "puppeteer"));
+const OUT = path.join(repo, "docs", "prd-archive-agent", "images", "archive-docpreview-e2e");
+const url = process.argv[2];
+const browser = await puppeteer.launch({ executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", args: ["--no-sandbox"], defaultViewport: { width: 1440, height: 900 } });
+const page = await browser.newPage();
+await page.authenticate({ username: "CONTOSO\\svc-monitoring", password: "REPLACE_WITH_SECRET" });
+page.setDefaultNavigationTimeout(90000);
+const seen = [];
+page.on("response", r => { if (r.url().includes(":5000") || r.url().includes(":8080")) seen.push(`${r.status()} ${r.url().slice(0,110)}`); });
+await page.goto(url, { waitUntil: "domcontentloaded" }).catch(e => seen.push("goto:" + e.message.slice(0,60)));
+const fr = page.frames().find(f => f.url().includes(":8080/s/"));
+if (fr) { await fr.waitForSelector("#host canvas", { timeout: 150000 }).catch(()=>{}); await new Promise(r=>setTimeout(r,2500)); }
+const info = await page.evaluate(() => ({ pills: Array.from(document.querySelectorAll(".pill")).map(p=>p.textContent.trim()).join(" / "), iframe: !!document.querySelector("iframe.frame"), title: document.title })).catch(()=>({}));
+console.log("页面:", JSON.stringify(info));
+console.log("响应:", [...new Set(seen)].slice(0,5).join(" | "));
+await page.screenshot({ path: path.join(OUT, "16-center-open-verified.png") });
+await browser.close();

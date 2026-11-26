@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!--DOCPREVIEW_BOOTSTRAP-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档编辑 · DMS Office</title>
+<link rel="stylesheet" href="assets/app.css?v=20261023-office-skin-8">
+</head>
+<body class="dp-editor-page">
+<header class="dp-bar">
+  <button class="dp-icon-btn dp-back" id="backBtn" title="返回只读预览" aria-label="返回只读预览">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3.5 2.5 8l4 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="dp-brand" aria-label="DMS Office">
+    <span class="dp-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M8 3.5h12.3L27 10v18.5H8z" fill="currentColor"/>
+        <path d="M20.3 3.5V10H27" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="m11.2 13 2.15 8 2.65-6.2 2.65 6.2 2.15-8" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="dp-brand-copy"><strong>DMS</strong><small>Office</small></span>
+  </div>
+
+  <button class="dp-icon-btn dp-layout-toggle" id="pagePanelToggle" title="显示或隐藏页面导航" aria-label="显示或隐藏页面导航" aria-pressed="true">
+    <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <rect x="2.25" y="2.75" width="13.5" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M6.5 3v12" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+  </button>
+
+  <div class="dp-title">
+    <span class="dp-name" id="fileName" title="">加载中…</span>
+    <span class="dp-title-sub">DOCX 文档 · 自动保存已开启</span>
+  </div>
+
+  <div class="dp-spacer"></div>
+
+  <div class="dp-status" aria-live="polite"><span class="dp-dot" id="saveDot"></span><span id="saveText">正在载入编辑器…</span></div>
+  <span class="dp-divider" aria-hidden="true"></span>
+  <span id="badges" class="dp-badges"></span>
+
+  <button class="dp-btn dp-download" id="dlBtn" title="下载当前原件">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2M5.2 7.2 8 10l2.8-2.8M3 12.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="dp-hide-sm">下载</span>
+  </button>
+  <button class="dp-btn primary" id="saveNow" title="保存并写回业务系统">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3h7.5L13 5.5V13H3V3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.5 3v3.2h4.2V3M5.5 13v-3.4h5V13" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    保存
+  </button>
+  <span class="dp-user" title="当前编辑用户：业务系统会话用户">编</span>
+</header>
+
+<main class="dp-editor-body">
+  <aside class="dp-pages" id="pagePanel" aria-label="页面导航">
+    <div class="dp-pages-head">
+      <span>页面</span>
+      <span class="dp-pages-count" id="pageCount">--</span>
+    </div>
+    <div class="dp-page-list" id="pageList">
+      <div class="dp-page-loading">正在生成页缩略图…</div>
+    </div>
+  </aside>
+
+  <section class="dp-workspace" aria-label="文档编辑区">
+    <iframe class="dp-iframe" id="editorFrame" title="文档编辑器"></iframe>
+
+    <div class="dp-overlay" id="overlay">
+      <div class="dp-card">
+        <div class="dp-spinner"></div>
+        <h2 id="ovTitle">正在载入编辑器…</h2>
+        <p id="ovText">先取回文档内容（旧格式会先转换），再挂载编辑器。</p>
+        <div class="dp-progress"><i id="ovBar"></i></div>
+        <div class="dp-elapsed" id="ovElapsed">0.0 s</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dp-toast" id="toast"></div>
+<script type="module" src="editor.js?v=20261023-office-skin-8"></script>
+</body>
+</html>

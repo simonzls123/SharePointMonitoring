@@ -1,0 +1,51 @@
+{
+  "environmentName": "DMS-MONITORING",
+  "centerBaseUrl": "http://win-spm-center01:5000",
+  "monitoringSql": {
+    "server": "win-spm-sql01",
+    "database": "SharePointMonitoring",
+    "integratedSecurity": true,
+    "trustServerCertificate": false,
+    "connectionStringEnv": ""
+  },
+  "serviceAccount": {
+    "username": "DOMAIN\\svc-spm",
+    "passwordEnv": ""
+  },
+  "retention": {
+    "minuteDays": 90,
+    "fiveMinuteDays": 45,
+    "hourlyDays": 730,
+    "dailyDays": 1095
+  },
+  "modules": {
+    "WfeAgent": ["PerfCounter", "IisTraffic", "EventLog", "Uls", "ServiceStatus", "AppPool"],
+    "SqlCollector": ["Connections", "ActiveRequests", "Waits", "FileIo", "SqlPerformance", "Diagnostics"],
+    "FarmInventory": ["Inventory", "PlatformHealth"]
+  },
+  "nodes": [
+    {
+      "name": "WIN-SPM-CENTER01",
+      "address": "win-spm-center01",
+      "roles": ["Center", "Worker"]
+    },
+    {
+      "name": "WIN-SPM-WFE01",
+      "address": "win-spm-wfe01",
+      "roles": ["WfeAgent"],
+      "agentId": "WIN-SPM-WFE01"
+    },
+    {
+      "name": "WIN-SPM-SQLCOLL01",
+      "address": "win-spm-sqlcoll01",
+      "roles": ["SqlCollector"],
+      "sqlAgentId": "SQLCOLLECTOR-01"
+    },
+    {
+      "name": "WIN-SPM-FARM01",
+      "address": "win-spm-farm01",
+      "roles": ["FarmInventory"],
+      "farmAgentId": "ACCESS-WIN-SPM-FARM01"
+    }
+  ]
+}

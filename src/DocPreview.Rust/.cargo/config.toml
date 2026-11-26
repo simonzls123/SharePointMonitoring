@@ -1,0 +1,12 @@
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[http]
+# The current Windows TLS stack cannot complete a revocation lookup when the
+# issuer's revocation service is offline. Cargo still verifies every crate
+# checksum from Cargo.lock.
+check-revoke = false
+multiplexing = false

@@ -1,0 +1,123 @@
+/*
+ * 页壳统一版式（与 #/archive 改造后的视觉一致）：
+ *   页头卡片（标题/图标/副标题/右侧操作） + 页签栏（白底卡片） + 各页签内部紧凑面板
+ * 统一样式放在这里，避免每个页面各抄一份；类名前缀 ps- 以免与页面自身样式冲突。
+ */
+.ps-page { display: flex; flex-direction: column; gap: 12px; }
+
+.ps-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 20px; background: linear-gradient(135deg, #ffffff 0%, #f2f7ff 100%);
+  border: 1px solid #ebeef5; border-radius: 12px;
+}
+.ps-head-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: #1f2d3d; }
+.ps-head-icon { color: #409eff; font-size: 20px; }
+.ps-head-sub { margin-top: 6px; font-size: 12px; color: #909399; line-height: 1.6; }
+.ps-head-actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; align-items: center; }
+
+.ps-tabs .el-tabs__header {
+  margin: 0 0 12px; padding: 2px 16px 0;
+  background: #fff; border: 1px solid #ebeef5; border-radius: 12px;
+}
+.ps-tabs .el-tabs__nav-wrap::after { background-color: transparent; }
+.ps-tabs .el-tabs__item { height: 48px; line-height: 48px; font-size: 14px; color: #606266; }
+.ps-tabs .el-tabs__item.is-active { font-weight: 600; }
+.ps-tabs .el-tabs__active-bar { height: 3px; border-radius: 3px 3px 0 0; }
+.ps-tab-label { display: inline-flex; align-items: center; gap: 6px; }
+.ps-tab-badge { margin-left: 2px; }
+
+.ps-pane { display: flex; flex-direction: column; gap: 12px; }
+
+.ps-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.ps-search { width: 300px; }
+.ps-toolbar-right { display: flex; gap: 8px; margin-left: auto; align-items: center; }
+.ps-pager { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+.ps-card { border-radius: 12px; }
+.ps-card-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ps-card-title { font-size: 15px; font-weight: 600; color: #1f2d3d; }
+.ps-card-sub { font-size: 12px; color: #909399; }
+
+.ps-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1200px) { .ps-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ps-stat-card {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+  background: #fff; border: 1px solid #ebeef5; border-radius: 12px;
+}
+.ps-stat-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; font-size: 20px; }
+.ps-stat-icon.blue { background: #ecf5ff; color: #409eff; }
+.ps-stat-icon.indigo { background: #eef1ff; color: #5b6ce0; }
+.ps-stat-icon.green { background: #f0f9eb; color: #67c23a; }
+.ps-stat-icon.orange { background: #fdf6ec; color: #e6a23c; }
+.ps-stat-icon.red { background: #fef0f0; color: #f56c6c; }
+.ps-stat-value { font-size: 22px; font-weight: 700; line-height: 1.2; color: #1f2d3d; }
+.ps-stat-value small { font-size: 12px; font-weight: 400; color: #909399; }
+.ps-stat-label { margin-top: 2px; font-size: 12px; color: #909399; }
+
+.ps-chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ps-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+  font-size: 13px; color: #606266; background: #fff;
+  border: 1px solid #ebeef5; border-radius: 999px; cursor: pointer; transition: all .2s;
+}
+.ps-chip:hover { border-color: #409eff; color: #409eff; }
+.ps-chip b { font-weight: 600; }
+.ps-chip.static { cursor: default; background: #fafafa; }
+.ps-chip.static:hover { border-color: #ebeef5; color: #909399; }
+
+/* 表格密集页：页签内表格统一留点呼吸空间 */
+.ps-table-wrap { display: flex; flex-direction: column; }
+
+/*
+ * ★ 长表格内部滚动：表体超过可视高度时在表格内部滚，表头与**分页器**始终留在屏幕上，
+ *   不用把整页往下拉才能翻页（现场反馈：不能总是往下拉页面才能看到内容）。
+ *   适用所有放在 .ps-card 里的表格；短表格不受影响（body 高度不足上限就不会出现滚动条）。
+ */
+.ps-card .el-table .el-table__body-wrapper {
+  max-height: calc(100vh - 430px);
+  overflow-y: auto;
+}
+
+/*
+ * ★★ 一屏布局（.ps-page.ps-fill）：把「页头 + 页签 + 卡片 + 表格」拉成纵向弹性布局，
+ *    表格吃掉剩余高度，表头与分页器永远贴在首屏内 —— 不依赖任何魔法数字，
+ *    页签上方无论多高（统计卡/筛选条/说明行）都不会把分页器顶到屏幕外。
+ *    用法：<PageShell> 上不需要改；在 <el-tabs> 外层 div 加 class="ps-page ps-fill" 由 PageShell 负责，
+ *    这里只需要页面根组件加 `fill` 属性（PageShell 会把 ps-fill 加到 .ps-page 上）。
+ */
+/* min-height 兜底：窗口很矮时页面仍可整体滚动，表格不会被压成一条线 */
+.ps-page.ps-fill { height: 100%; min-height: 640px; }
+.ps-page.ps-fill > .el-tabs { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ps-page.ps-fill > .el-tabs > .el-tabs__header { flex: 0 0 auto; }
+.ps-page.ps-fill > .el-tabs > .el-tabs__content { flex: 1 1 auto; min-height: 0; }
+.ps-page.ps-fill .el-tab-pane { height: 100%; min-height: 0; }
+.ps-page.ps-fill .el-tab-pane > .ps-pane { height: 100%; }
+
+.ps-page.ps-fill .ps-card { display: flex; flex-direction: column; min-height: 0; }
+.ps-page.ps-fill .ps-card > .el-card__header { flex: 0 0 auto; }
+.ps-page.ps-fill .ps-card > .el-card__body {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+}
+.ps-page.ps-fill .ps-card .el-table { flex: 1 1 auto; min-height: 0; }
+/* 覆盖上面的固定上限：高度交给 flex 算，比魔法数字可靠 */
+.ps-page.ps-fill .ps-card .el-table .el-table__body-wrapper { max-height: none; overflow-y: auto; }
+.ps-page.ps-fill .ps-card > .el-card__body > .ps-toolbar,
+.ps-page.ps-fill .ps-card > .el-card__body > .ps-pager { flex: 0 0 auto; }
+/* 图表页签：图占满剩余高度 */
+.ps-page.ps-fill .ps-chart-fill { flex: 1 1 auto; min-height: 280px; width: 100%; }
+
+/* 紧凑统计条（错误中心等：一行数字，不占掉半个屏幕） */
+.ps-stat-grid.is-compact { gap: 10px; }
+.ps-stat-grid.is-compact .ps-stat-card { padding: 8px 14px; gap: 10px; }
+.ps-stat-grid.is-compact .ps-stat-icon { width: 30px; height: 30px; border-radius: 8px; font-size: 15px; }
+.ps-stat-grid.is-compact .ps-stat-value { font-size: 18px; }
+.ps-stat-grid.is-compact .ps-stat-label { font-size: 11px; margin-top: 0; }
+
+/* 卡片内两栏（应用池 / Windows 服务这种并排小表） */
+.ps-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; }
+@media (max-width: 1300px) { .ps-split { grid-template-columns: 1fr; } }
+/* 左图右表（报表页：左边图表，右边可搜索可翻页的明细表） */
+.ps-split-side { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 12px; min-height: 0; }
+@media (max-width: 1400px) { .ps-split-side { grid-template-columns: 320px minmax(0, 1fr); } }
+/* 表格内的次要说明文字（多行单元格的第二行） */
+.metric-sub { color: var(--el-text-color-secondary); font-size: 12px; margin-top: 3px; }

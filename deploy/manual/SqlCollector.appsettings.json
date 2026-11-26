@@ -1,0 +1,30 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "SqlCollector": {
+    "ConnectionString": "Server=<MONITORED_SQL_HOST>;Database=master;User ID=<SQL_USER>;Password=<SQL_PASSWORD>;Encrypt=True;TrustServerCertificate=True",
+    "MonitoringConnectionString": "Server=<SQL_HOST>;Database=<MONITORING_DB>;User ID=<SQL_USER>;Password=<SQL_PASSWORD>;Encrypt=True;TrustServerCertificate=True",
+    "CenterBaseUrl": "<CENTER_BASE_URL>",
+    "ControlToken": "<FILL_COLLECTOR_TOKEN>",
+    "CollectorId": "<FILL_COLLECTOR_ID>",
+    "SqlServerId": 0,
+    "QueryTimeoutSeconds": 10,
+    "WriteCommandTimeoutSeconds": 120,
+    "IntervalSeconds": 60,
+    "RequireSecureWriteTransport": true,
+    "RequireIntegratedWriteSecurity": false,
+    "SpoolMinFreeBytes": 5368709120,
+    "Modules": {
+      "Connections": { "Enabled": true },
+      "ActiveRequests": { "Enabled": true },
+      "Waits": { "Enabled": true },
+      "FileIo": { "Enabled": true },
+      "SqlPerformance": { "Enabled": true },
+      "Diagnostics": { "Enabled": true }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "Monitoring": {
+    "ConnectionString": "Server=<SQL_HOST>;Database=<MONITORING_DB>;User ID=<SQL_USER>;Password=<SQL_PASSWORD>;Encrypt=True;TrustServerCertificate=True",
+    "Provider": "sqlserver",
+    "SeedDemo": false,
+    "AutoMigrate": true,
+    "MigrationBaseline": "01",
+    "AgentSideAggregation": true,
+    "DisableNegotiateAuth": true,
+    "ProcessActivity": {
+      "Operators": [],
+      "OperatorGroups": [
+        "SystemAdmin"
+      ]
+    }
+  },
+  "Archive": {
+    "SharePointRoot": "<SHAREPOINT_ROOT>",
+    "StorageRoot": "<ARCHIVE_STORAGE_ROOT>",
+    "ShortcutMode": "RestorePage",
+    "OpenUrlBase": "<CENTER_BASE_URL>/api/archive/open"
+  },
+  "DocPreview": {
+    "Enabled": false,
+    "BaseUrl": "<DOCPREVIEW_BASE_URL>",
+    "ApiKey": "<DOCPREVIEW_API_KEY>",
+    "PublicBaseUrl": "<CENTER_BASE_URL>",
+    "EditEnabled": false,
+    "SessionTtlSeconds": 1800,
+    "MaxWriteBackBytes": 314572800
+  }
+}

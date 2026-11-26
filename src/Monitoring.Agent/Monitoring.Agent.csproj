@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <!-- 2026-09-22：现场（192.0.2.3）只有 .NET 10 运行时（SDK 10.0.302 / Runtime 10.0.10），
+         仍按 net8.0 发布会生成"framework 8.0.0"的 runtimeconfig，服务进程启动即退出，
+         SCM 报 7009（等待服务连接超时 30000 毫秒）。统一升到 net10.0 与中心 API/DocPreview 一致。 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-Monitoring.Agent-49387a85-6239-4bf2-be0b-02800674f3c9</UserSecretsId>
+    <StartupObject>Monitoring.Agent.Host.AgentProgram</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.1.5" />
+    <PackageReference Include="Azure.Identity" Version="1.11.4" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.61.3" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.0" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="10.0.0" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="10.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Monitoring.Domain\Monitoring.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Monitoring.Api.Tests" />
+  </ItemGroup>
+</Project>

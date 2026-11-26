@@ -1,0 +1,21 @@
+import { createRequire } from "node:module"; import path from "node:path"; import fs from "node:fs";
+const require = createRequire(import.meta.url);
+const repo = path.resolve(new URL(".", import.meta.url).pathname.slice(1), "..", "..", "..");
+const puppeteer = require(path.join(repo, "tools", "shot", "node_modules", "puppeteer"));
+const OUT = path.join(repo, "docs", "prd-archive-agent", "images", "archive-docpreview-e2e");
+const id = "ARC-CODEX-SPFULL-DOCX", name = "功能介绍.docx";
+const base = "http://192.0.2.3:5000";
+const openUrl = `${base}/api/archive/open/${encodeURIComponent(id)}/${encodeURIComponent(name)}`;
+const browser = await puppeteer.launch({ executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", args: ["--no-sandbox"], defaultViewport: { width: 1440, height: 900 } });
+const page = await browser.newPage();
+page.setDefaultNavigationTimeout(90000);
+await page.setExtraHTTPHeaders({ "X-User": "CONTOSO\\svc-monitoring", "X-Role": "SystemAdmin" });
+await page.goto(openUrl, { waitUntil: "domcontentloaded" });
+await new Promise(r => setTimeout(r, 1500));
+await page.screenshot({ path: path.join(OUT, "10-sp-page-fixed-loading.png") });
+const fr = page.frames().find(f => f.url().includes(":8080/s/"));
+if (fr) { await fr.waitForSelector("#host canvas", { timeout: 180000 }).catch(()=>{}); await new Promise(r => setTimeout(r, 2500)); }
+await page.screenshot({ path: path.join(OUT, "11-sp-page-fixed-rendered.png") });
+const info = await page.evaluate(() => ({ pills: Array.from(document.querySelectorAll(".pill")).map(p=>p.textContent.trim()).join(" / "), iframe: !!document.querySelector("iframe.frame") }));
+console.log(JSON.stringify(info));
+await browser.close();

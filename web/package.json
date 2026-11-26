@@ -1,0 +1,31 @@
+{
+  "name": "sharepoint-monitoring-web",
+  "version": "1.0.0",
+  "description": "SharePoint 2019 监测预警与分 Site 部署决策系统 前端看板",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/copy-ooxml-wasm.mjs && vue-tsc --noEmit && vite build",
+    "smoke:preview": "node scripts/smoke-preview.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@silurus/ooxml": "0.87.0",
+    "axios": "^1.7.2",
+    "echarts": "^5.5.0",
+    "element-plus": "^2.7.6",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.27",
+    "vue-router": "^4.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@vitejs/plugin-vue": "^5.0.5",
+    "@vue/tsconfig": "^0.5.1",
+    "playwright": "^1.62.1",
+    "typescript": "~5.4.5",
+    "vite": "^5.3.1",
+    "vue-tsc": "^2.0.21"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "docpreview-web",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "description": "DocPreview Viewer / Editor 前端（独立构建，输出到 ../wwwroot）",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@casualoffice/docs": "1.4.2",
+    "@silurus/ooxml": "0.87.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
+  }
+}

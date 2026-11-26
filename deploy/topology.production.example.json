@@ -1,0 +1,84 @@
+{
+  "environmentName": "<FILL_ENVIRONMENT_NAME>",
+  "environmentId": 1,
+  "centerBaseUrl": "<FILL_CENTER_URL>",
+  "monitoringSql": {
+    "server": "<FILL_MONITORING_SQL_HOST>",
+    "database": "SharePointMonitoring",
+    "integratedSecurity": false,
+    "trustServerCertificate": false,
+    "connectionStringEnv": "connections.monitoring"
+  },
+  "serviceAccount": {
+    "username": "<FILL_SERVICE_ACCOUNT>"
+  },
+  "centerIis": {
+    "siteName": "SharePointMonitoring",
+    "poolName": "MonitoringCenterPool",
+    "protocol": "https",
+    "port": 5000,
+    "hostHeader": "<FILL_CENTER_HOSTNAME>",
+    "certificateThumbprint": "<FILL_CERT_THUMBPRINT_OR_BLANK_FOR_HTTP>",
+    "appPoolAccount": "<FILL_CENTER_APP_POOL_ACCOUNT>",
+    "appPoolPasswordSecret": "centerIis.appPoolPassword",
+    "enableWindowsAuthentication": true,
+    "preserveWebPaths": [
+      "hosting",
+      "sps-archived-open.js"
+    ]
+  },
+  "diagnostics": {
+    "allowCapture": false,
+    "operators": [],
+    "operatorGroups": []
+  },
+  "nodes": [
+    {
+      "name": "<FILL_CENTER_COMPUTER_NAME>",
+      "address": "<FILL_CENTER_HOSTNAME>",
+      "roles": [
+        "Center",
+        "Worker"
+      ]
+    },
+    {
+      "name": "<FILL_WFE_COMPUTER_NAME>",
+      "address": "<FILL_WFE_HOSTNAME>",
+      "roles": [
+        "WfeAgent"
+      ],
+      "agentId": "<FILL_AGENT_ID_OR_COMPUTER_NAME>",
+      "serverRole": "WFE"
+    },
+    {
+      "name": "<FILL_SQL_COLLECTOR_COMPUTER_NAME>",
+      "address": "<FILL_SQL_COLLECTOR_HOSTNAME>",
+      "roles": [
+        "SqlCollector"
+      ],
+      "sqlAgentId": "SQLCOLLECTOR-01",
+      "sqlServerId": 0,
+      "monitoredSql": {
+        "server": "<FILL_MONITORED_SQL_HOST>",
+        "database": "master",
+        "integratedSecurity": false,
+        "trustServerCertificate": true,
+        "connectionStringSecret": "REPLACE_WITH_SECRET"
+      }
+    },
+    {
+      "name": "<FILL_FARM_COMPUTER_NAME>",
+      "address": "<FILL_FARM_HOSTNAME>",
+      "roles": [
+        "FarmInventory"
+      ],
+      "farmAgentId": "ACCESS-<FILL_FARM_ID>",
+      "siteUrls": [
+        "<FILL_SHAREPOINT_SITE_URL>"
+      ],
+      "iisLogDirectories": [
+        "C:\\inetpub\\logs\\LogFiles\\W3SVC<FILL_SITE_ID>"
+      ]
+    }
+  ]
+}

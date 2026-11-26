@@ -1,0 +1,76 @@
+{
+  "environmentName": "SPM-PROD",
+  "environmentId": 42,
+  "centerBaseUrl": "https://spm.contoso.local:5000",
+  "monitoringSql": {
+    "server": "SQL-MON01.contoso.local",
+    "database": "SharePointMonitoring",
+    "username": "spm_admin",
+    "password": "replace-with-existing-sql-password",
+    "trustServerCertificate": false
+  },
+  "serviceAccount": {
+    "username": "LocalSystem",
+    "password": ""
+  },
+  "centerIis": {
+    "siteName": "SharePointMonitoring",
+    "poolName": "MonitoringCenterPool",
+    "protocol": "https",
+    "port": 5000,
+    "hostHeader": "spm.contoso.local",
+    "certificateThumbprint": "0123456789ABCDEF0123456789ABCDEF01234567",
+    "appPoolAccount": ""
+  },
+  "nodes": [
+    {
+      "name": "SPM-CENTER01",
+      "address": "spm.contoso.local",
+      "roles": [
+        "Center",
+        "Worker"
+      ]
+    },
+    {
+      "name": "SPM-WFE01",
+      "address": "spm-wfe01.contoso.local",
+      "roles": [
+        "WfeAgent"
+      ],
+      "serverRole": "WFE"
+    },
+    {
+      "name": "SPM-WFE02",
+      "address": "spm-wfe02.contoso.local",
+      "roles": [
+        "WfeAgent"
+      ],
+      "serverRole": "WFE"
+    },
+    {
+      "name": "SPM-SQLCOL01",
+      "address": "spm-sqlcol01.contoso.local",
+      "roles": [
+        "SqlCollector"
+      ],
+      "sqlAgentId": "SQLCOLLECTOR-SQL-SP01",
+      "monitoredSqlServer": "SQL-SP01.contoso.local",
+      "monitoredSqlDatabase": "master",
+      "monitoredSqlTrustServerCertificate": false
+    },
+    {
+      "name": "SPM-SPAPP01",
+      "address": "spm-spapp01.contoso.local",
+      "roles": [
+        "FarmInventory"
+      ],
+      "farmAgentId": "ACCESS-CONTOSO-SP2019",
+      "siteUrls": [
+        "https://sharepoint.contoso.local/"
+      ],
+      "iisLogDirectories": [
+        "C:\\inetpub\\logs\\LogFiles\\W3SVC1"
+      ]
+    }
+  ]
+}

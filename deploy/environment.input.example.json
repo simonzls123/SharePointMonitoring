@@ -1,0 +1,65 @@
+{
+  "environmentName": "<FILL_ENVIRONMENT_NAME>",
+  "environmentId": 1,
+  "centerBaseUrl": "<FILL_CENTER_URL>",
+  "monitoringSql": {
+    "server": "<FILL_MONITORING_SQL_HOST>",
+    "database": "SharePointMonitoring",
+    "username": "<FILL_SQL_USERNAME>",
+    "password": "<FILL_SQL_PASSWORD>",
+    "trustServerCertificate": false
+  },
+  "serviceAccount": {
+    "username": "LocalSystem",
+    "password": ""
+  },
+  "centerIis": {
+    "siteName": "SharePointMonitoring",
+    "poolName": "MonitoringCenterPool",
+    "protocol": "https",
+    "port": 5000,
+    "hostHeader": "<FILL_CENTER_HOSTNAME>",
+    "certificateThumbprint": "<FILL_CERT_THUMBPRINT_OR_BLANK_FOR_HTTP>",
+    "appPoolAccount": ""
+  },
+  "nodes": [
+    {
+      "name": "<FILL_CENTER_COMPUTER_NAME>",
+      "address": "<FILL_CENTER_HOSTNAME>",
+      "roles": [
+        "Center",
+        "Worker"
+      ]
+    },
+    {
+      "name": "<FILL_WFE_COMPUTER_NAME>",
+      "address": "<FILL_WFE_HOSTNAME>",
+      "roles": [
+        "WfeAgent"
+      ],
+      "serverRole": "WFE"
+    },
+    {
+      "name": "<FILL_SQL_COLLECTOR_COMPUTER_NAME>",
+      "address": "<FILL_SQL_COLLECTOR_HOSTNAME>",
+      "roles": [
+        "SqlCollector"
+      ],
+      "sqlAgentId": "SQLCOLLECTOR-01",
+      "monitoredSqlServer": "<FILL_MONITORED_SQL_HOST>",
+      "monitoredSqlDatabase": "master",
+      "monitoredSqlTrustServerCertificate": true
+    },
+    {
+      "name": "<FILL_FARM_COMPUTER_NAME>",
+      "address": "<FILL_FARM_HOSTNAME>",
+      "roles": [
+        "FarmInventory"
+      ],
+      "farmAgentId": "ACCESS-<FILL_FARM_ID>",
+      "siteUrls": [
+        "<FILL_SHAREPOINT_SITE_URL>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    独立访问采集组件（PRD v3 R3）：单独部署、单独升级，不与 Archive.Agent / Monitoring.Agent /
+    Monitoring.SqlCollector 混装。只做一件事：把"谁在什么时候访问了哪个文档"采集并上报中心。
+    目标框架与 Archive.Agent 一致（net472），以便在 SharePoint Farm 服务器上以 Windows 服务运行。
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Access.Collector</RootNamespace>
+    <AssemblyName>Access.Collector</AssemblyName>
+    <Nullable>annotations</Nullable>
+    <!--
+      SHAREPOINT_SOM 编译符号：在 SharePoint 服务器上构建时定义，用于启用 SPAuditQuery（审计源）。
+      开发/CI 默认不定义：审计源会明确跳过（不会用 IIS 数据冒充审计数据）。
+    -->
+    <SharePointSomReferencePath Condition="'$(SharePointSomReferencePath)' == ''">C:\Program Files\Common Files\microsoft shared\Web Server Extensions\16\ISAPI</SharePointSomReferencePath>
+    <DefineConstants Condition="'$(EnableSharePointSom)' == 'true'">$(DefineConstants);SHAREPOINT_SOM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(EnableSharePointSom)' == 'true'">
+    <Reference Include="Microsoft.SharePoint">
+      <HintPath>$(SharePointSomReferencePath)\Microsoft.SharePoint.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Archive.Core\Archive.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="accesscollector.config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- 跟随 Monitoring.Api 一起升到 net10.0（引用了 API 项目） -->
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <!--
+      现场（2026-09-23）：这里原本钉在 8.0.19，而 API 目标 net10 ——
+      8.x 的 TestServer 响应体管道没实现 net10 要求的 PipeWriter.UnflushedBytes，
+      任何带响应体的请求都会 500：
+        InvalidOperationException: The PipeWriter 'ResponseBodyPipeWriter' does not implement PipeWriter.UnflushedBytes.
+      结果 Archive*/Api* 一大片集成测试"全红"。升到与 API 同代的 10.x（与 Negotiate 包版本一致）。
+    -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.12" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Monitoring.Api\Monitoring.Api.csproj" />
+    <ProjectReference Include="..\..\src\Monitoring.Infrastructure\Monitoring.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Archive.Core\Archive.Core.csproj" />
+    <ProjectReference Include="..\..\src\Monitoring.Worker\Monitoring.Worker.csproj" />
+    <ProjectReference Include="..\..\src\Monitoring.Agent\Monitoring.Agent.csproj" />
+    <ProjectReference Include="..\..\src\Monitoring.SqlCollector\Monitoring.SqlCollector.csproj" />
+  </ItemGroup>
+
+</Project>

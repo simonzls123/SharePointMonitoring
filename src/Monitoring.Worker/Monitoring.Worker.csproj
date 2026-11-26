@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <!-- 与 Agent/中心 API 统一到 net10.0：现场（192.0.2.3）只有 .NET 10 运行时，
+         net8 框架依赖发布会起不来（同 Agent 那次 SCM 7009/缺框架问题）。
+         原部署是自包含 net8（runtimeconfig 里 includedFrameworks=8.0.19），本机没有 8.x 共享框架。 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-Monitoring.Worker-4a651119-139a-40d0-a41e-bd0d5584529e</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Monitoring.Domain\Monitoring.Domain.csproj" />
+    <ProjectReference Include="..\Monitoring.Infrastructure\Monitoring.Infrastructure.csproj" />
+    <ProjectReference Include="..\Archive.Core\Archive.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocPreview · 对接自测</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 26px 20px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--dp-text-2); font-size: 13px; margin-bottom: 20px; }
+  .panel { background: var(--dp-surface); border: 1px solid var(--dp-border); border-radius: 12px; padding: 18px 20px; box-shadow: var(--dp-shadow-sm); margin-bottom: 16px; }
+  .panel h2 { font-size: 14px; margin: 0 0 14px; color: var(--dp-text); }
+  .grid { display: grid; grid-template-columns: 130px 1fr; gap: 10px 12px; align-items: center; }
+  label { font-size: 13px; color: var(--dp-text-2); }
+  input, select { height: 34px; padding: 0 10px; font-family: inherit; font-size: 13px; border: 1px solid var(--dp-border-strong); border-radius: var(--dp-border); border-radius: 6px; outline: none; width: 100%; }
+  input:focus, select:focus { border-color: var(--dp-brand); box-shadow: 0 0 0 3px rgba(47,111,235,.12); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  pre { background: #0f172a; color: #d6e2f5; padding: 14px 16px; border-radius: 10px; font-size: 12.5px; line-height: 1.6; overflow: auto; max-height: 320px; font-family: var(--dp-mono); }
+  .tip { font-size: 12.5px; color: var(--dp-text-3); line-height: 1.8; }
+  code { background: #f2f3f5; padding: 1px 5px; border-radius: 4px; font-family: var(--dp-mono); font-size: 12px; }
+  body { background: var(--dp-bg); display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DocPreview · 对接自测</h1>
+  <div class="sub">独立文档预览与编辑服务（Document Gateway）。这个页面只是**自测工具**，业务系统应该由自己的后端调用
+    <code>POST /api/sessions</code>，不要把 API Key 放进前端。</div>
+
+  <div class="panel">
+    <h2>1. 创建一个会话</h2>
+    <div class="grid">
+      <label for="apiKey">X-Api-Key</label>
+      <input id="apiKey" value="dev-key-change-me" autocomplete="off">
+
+      <label for="name">文件名</label>
+      <input id="name" value="报告.docx" autocomplete="off">
+
+      <label for="readUrl">readUrl</label>
+      <input id="readUrl" placeholder="http://业务系统/api/files/123/content" autocomplete="off">
+
+      <label for="writeUrl">writeUrl（可选）</label>
+      <input id="writeUrl" placeholder="http://业务系统/api/files/123/content" autocomplete="off">
+
+      <label for="user">user</label>
+      <input id="user" value="CONTOSO\\svc-monitoring" autocomplete="off">
+
+      <label for="mode">mode</label>
+      <select id="mode"><option value="view">view（只读预览）</option><option value="edit">edit（编辑 + 写回）</option></select>
+
+      <label for="extraHeaders">业务请求头</label>
+      <input id="extraHeaders" placeholder='可选 JSON，例如 {"Authorization":"Bearer …"}' autocomplete="off">
+    </div>
+    <div class="row">
+      <button class="dp-btn primary" id="create">创建会话</button>
+      <button class="dp-btn ghost" id="openViewer">打开预览</button>
+      <button class="dp-btn ghost" id="openEditor">打开编辑</button>
+      <button class="dp-btn ghost" id="checkHealth">健康检查</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 结果</h2>
+    <pre id="out">（还没调用）</pre>
+    <div class="tip">
+      常用地址：<code>/health</code> · <code>POST /api/sessions</code> · <code>/s/{token}</code> · <code>/e/{token}</code> ·
+      <code>GET|PUT /api/sessions/{token}/content</code>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  const $ = (id) => document.getElementById(id)
+  const base = document.querySelector('base') ? new URL('.', document.baseURI).pathname.replace(/\/$/, '') : ''
+  let session = null
+
+  function out(value) {
+    $('out').textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2)
+  }
+
+  $('create').onclick = async () => {
+    const headers = {}
+    const extra = $('extraHeaders').value.trim()
+    if (extra) {
+      try { Object.assign(headers, JSON.parse(extra)) } catch (e) { return out('业务请求头不是合法 JSON：' + e.message) }
+    }
+    const body = {
+      name: $('name').value.trim(),
+      readUrl: $('readUrl').value.trim(),
+      user: $('user').value.trim(),
+      mode: $('mode').value,
+      ttlSeconds: 3600
+    }
+    if ($('writeUrl').value.trim()) body.writeUrl = $('writeUrl').value.trim()
+    if (Object.keys(headers).length) body.headers = headers
+    try {
+      const response = await fetch(base + '/api/sessions', {
+        method: 'POST',
+        headers: { 'X-Api-Key': $('apiKey').value, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      })
+      const json = await response.json()
+      session = response.ok ? json : null
+      out({ status: response.status, body: json })
+    } catch (e) { out('请求失败：' + e.message) }
+  }
+
+  $('openViewer').onclick = () => {
+    if (!session) return out('请先创建会话')
+    location.href = session.viewerUrl
+  }
+  $('openEditor').onclick = () => {
+    if (!session) return out('请先创建会话')
+    if (!session.editorUrl) return out('这个会话没有 editorUrl（需要 mode=edit 且服务端开启编辑）')
+    location.href = session.editorUrl
+  }
+  $('checkHealth').onclick = async () => {
+    try {
+      const response = await fetch(base + '/health')
+      out(await response.json())
+    } catch (e) { out('请求失败：' + e.message) }
+  }
+</script>
+</body>
+</html>

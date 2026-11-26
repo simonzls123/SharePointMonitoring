@@ -1,0 +1,16 @@
+{
+  "CollectorId": "ACCESS-COLLECTOR-01",
+  "CenterBaseUrl": "http://192.0.2.3:5000",
+  "Token": "demo-agent-token",
+  "_comment": "独立访问采集组件（PRD v3 R3）：只采集访问热度，不参与归档执行；SiteUrls 决定站点归属判定。",
+  "SiteUrls": ["http://win-0hcos5to4j1/", "http://win-0hcos5to4j1/sites/ArchTest01"],
+  "IisLogDirectories": ["C:\\inetpub\\logs\\LogFiles\\W3SVC783413105"],
+  "IisLogPattern": "u_ex*.log",
+  "IntervalSeconds": 3600,
+  "MaxLinesPerRun": 0,
+  "PushBatchSize": 500,
+  "EnableIisSource": true,
+  "EnableAuditSource": false,
+  "EnablePlatformHealthSource": false,
+  "PlatformHealthIntervalSeconds": 900
+}

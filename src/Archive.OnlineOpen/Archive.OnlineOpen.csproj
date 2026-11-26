@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    WFE 只读代理模块（PRD v3 R8）：部署到 SharePoint Web 前端服务器，
+    在 SharePoint 管道最前面接管"已归档文档"的读取与写拒绝。
+    决策逻辑在 Archive.Core/Open（已单测覆盖），本工程只做 System.Web 适配。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Archive.OnlineOpen</RootNamespace>
+    <AssemblyName>Archive.OnlineOpen</AssemblyName>
+    <Nullable>annotations</Nullable>
+    <!--
+      服务器对象模型（SOM）：
+        未归档文件要让我们的预览服务看到内容，必须由 WFE 以**当前用户身份**把文件读出来再喂给预览服务
+        （预览服务是"拉流"模型：POST /api/sessions 给 readUrl，它自己去 GET）。
+      与 Archive.Agent 的 SOM 开关保持同一套约定：EnableSharePointSom=true 时才引用 Microsoft.SharePoint.dll，
+      编译期用 SharePointSomReferencePath 指定参考程序集目录（默认服务器上的 ISAPI 目录）。
+    -->
+    <SharePointSomReferencePath Condition="'$(SharePointSomReferencePath)' == ''">C:\Program Files\Common Files\microsoft shared\Web Server Extensions\16\ISAPI</SharePointSomReferencePath>
+    <DefineConstants Condition="'$(EnableSharePointSom)' == 'true'">$(DefineConstants);SHAREPOINT_SOM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(EnableSharePointSom)' == 'true'">
+    <Reference Include="Microsoft.SharePoint">
+      <HintPath>$(SharePointSomReferencePath)\Microsoft.SharePoint.dll</HintPath>
+      <!-- 不复制：运行时从 GAC 解析 -->
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Archive.Core\Archive.Core.csproj" />
+  </ItemGroup>
+
+</Project>

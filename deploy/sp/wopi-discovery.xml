@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  最小 WOPI Discovery（用于验证"SP 能否把自研预览注册成 WOPI 应用"以及绑定的排他性）。
+  只声明一个 view 动作，扩展名只用冷门类型，避免影响正常办公文档。
+  urlsrc 指向一个占位页；真正上线时应指向我们自己的查看器。
+-->
+<wopi-discovery>
+  <net-zone name="internal-http">
+    <app name="DocPreviewStub" favIconUrl="http://192.0.2.3:8080/favicon.ico" checkLicense="false">
+      <action name="view" ext="dotx;ppsx" default="true" urlsrc="http://192.0.2.3:8080/?WOPISrc="/>
+    </app>
+  </net-zone>
+</wopi-discovery>

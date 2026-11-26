@@ -1,0 +1,33 @@
+{
+  "AgentId": "APP01",
+  "MachineName": "APP01.insight.com",
+  "SiteUrls": ["http://sp2019/sites/A", "http://sp2019/sites/B"],
+  "CenterBaseUrl": "http://localhost:5000",
+  "Token": "demo-agent-token",
+  "Version": "3.0.0",
+  "FarmId": "SP2019-FARM-01",
+  "PollIntervalSeconds": 15,
+  "LeaseSeconds": 300,
+  "HeartbeatIntervalSeconds": 5,
+  "WorkerLeaseSeconds": 60,
+  "WorkerSlots": 4,
+  "MaxConcurrentJobs": 4,
+  "ExecutionWindow": "",
+  "MaxBatchFilesPerRun": 5000,
+  "MaxBatchBytesPerRun": 536870912000,
+  "MaxRunMinutes": 480,
+  "FastScan": {
+    "Enabled": false,
+    "BatchSize": 290,
+    "CommandTimeoutSeconds": 600,
+    "ContentDbReadOnlyReplica": true
+  },
+  "_comment_storage": "归档存储位置不在此配置——由中心『归档与还原→编辑存储设置』统一下发（随 claim 返回 storageRoot）。单一真相源。",
+  "_comment_site": "PRD v3 R6：一机一 Agent（AgentId=服务器名），SiteUrls 声明本机负责的网站集（可多站点）；claim 按已登记站点集合路由。旧配置可继续用单值 SiteUrl。",
+  "SharePointRoot": "C:\\ProgramData\\ArchiveAgent\\sp-sim",
+  "MaxBytesPerSecond": 0,
+  "BufferSize": 1048576,
+  "VerifyAfterCommit": true,
+  "ProgressIntervalBytes": 33554432,
+  "MaxRetries": 3
+}

@@ -1,0 +1,18 @@
+import { createRequire } from "node:module"; import path from "node:path";
+const require = createRequire(import.meta.url);
+const repo = path.resolve(new URL(".", import.meta.url).pathname.slice(1), "..", "..", "..");
+const puppeteer = require(path.join(repo, "tools", "shot", "node_modules", "puppeteer"));
+const OUT = path.join(repo, "docs", "prd-archive-agent", "images", "archive-docpreview-e2e");
+const url = process.argv[2];
+const browser = await puppeteer.launch({ executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", args: ["--no-sandbox"], defaultViewport: { width: 1440, height: 900 } });
+const page = await browser.newPage();
+await page.authenticate({ username: "CONTOSO\\svc-monitoring", password: "REPLACE_WITH_SECRET" });
+page.setDefaultNavigationTimeout(90000);
+const chain = [];
+page.on("response", r => { const u = r.url(); if (u.includes("dp-demo") || u.includes(":5000") || u.includes(":8080")) { chain.push(`${r.status()} ${(r.headers()["location"]||"").slice(0,90)} ${u.slice(0,80)}`); } });
+await page.goto(url, { waitUntil: "domcontentloaded" }).catch(e => chain.push("goto:" + e.message.slice(0,70)));
+await new Promise(r => setTimeout(r, 5000));
+console.log("最终 URL:", page.url().slice(0, 150));
+console.log("链路:"); console.log([...new Set(chain)].slice(0, 8).map(s => "  " + s).join("\n"));
+await page.screenshot({ path: path.join(OUT, "20-sp-placeholder-redirect.png") });
+await browser.close();

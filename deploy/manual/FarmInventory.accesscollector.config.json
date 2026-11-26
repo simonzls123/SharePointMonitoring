@@ -1,0 +1,20 @@
+{
+  "CollectorId": "<FILL_FARM_AGENT_ID>",
+  "CenterBaseUrl": "<CENTER_BASE_URL>",
+  "Token": "<FILL_FARM_TOKEN>",
+  "SiteUrls": [
+    "<SHAREPOINT_SITE_URL>"
+  ],
+  "IisLogDirectories": [
+    "C:\\inetpub\\logs\\LogFiles"
+  ],
+  "IisLogPattern": "u_ex*.log",
+  "IntervalSeconds": 900,
+  "MaxLinesPerRun": 0,
+  "PushBatchSize": 500,
+  "EnableIisSource": false,
+  "EnableAuditSource": false,
+  "EnableInventorySource": true,
+  "EnablePlatformHealthSource": true,
+  "PlatformHealthIntervalSeconds": 900
+}

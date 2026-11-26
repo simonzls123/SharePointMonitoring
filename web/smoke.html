@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>@silurus/ooxml 冒烟测试（仅开发用）</title>
+    <style>
+      body { font-family: "Microsoft YaHei", Arial, sans-serif; margin: 16px; }
+      #log { font-size: 13px; color: #444; white-space: pre-wrap; margin-bottom: 10px; }
+      .box { border: 1px solid #ddd; margin-bottom: 14px; }
+      canvas { width: 760px; background: #fff; display: block; }
+    </style>
+  </head>
+  <body>
+    <h3>@silurus/ooxml 浏览器引擎冒烟测试（docx / xlsx）</h3>
+    <div id="log">loading…</div>
+    <div class="box"><canvas id="docx-canvas"></canvas></div>
+    <div class="box" id="xlsx-box" style="height:320px;overflow:auto"></div>
+    <script type="module" src="/smoke.js"></script>
+  </body>
+</html>

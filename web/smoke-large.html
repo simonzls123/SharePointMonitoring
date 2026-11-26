@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>大文件预览压测（50MB 级）</title>
+    <style>
+      body { font-family: "Microsoft YaHei", Arial, sans-serif; margin: 12px; }
+      #log { font-size: 13px; white-space: pre-wrap; color: #333; }
+      #stage { margin-top: 10px; border: 1px solid #ddd; }
+      canvas { width: 900px; background: #fff; display: block; }
+      #xlsx-box { height: 420px; overflow: auto; }
+      #stage iframe { width: 1100px; height: 700px; border: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="log">loading…</div>
+    <div id="stage"></div>
+    <script type="module" src="/smoke-large.js"></script>
+  </body>
+</html>

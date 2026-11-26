@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>归档预览 · 本机演示（官方同款查看器）</title>
+    <style>
+      body { font-family: "Microsoft YaHei", Arial, sans-serif; margin: 12px; background: #fff; }
+      #bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+      #bar select { min-width: 460px; padding: 3px; }
+      #meta { font-size: 12px; color: #666; margin-bottom: 8px; white-space: pre-wrap; }
+      #nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 8px;
+             background: #fff; border: 1px solid #e4e7ed; border-radius: 6px; margin-bottom: 8px; }
+      #nav button { padding: 3px 9px; }
+      #nav .pct { min-width: 46px; text-align: center; color: #606266; font-size: 12px; }
+      #stage { height: 76vh; overflow: auto; background: #f2f3f5; border: 1px solid #dcdfe6; border-radius: 6px; }
+      #stage.plain { height: auto; background: #fff; padding: 8px; }
+      #pdfFrame { width: 100%; height: 74vh; border: 0; }
+      #txt { max-height: 70vh; overflow: auto; white-space: pre-wrap; font-size: 13px; margin: 0; padding: 10px; }
+    </style>
+  </head>
+  <body>
+    <h3>归档文件"自己的预览" · 本机演示（只读 · 官方同款滚动查看器）</h3>
+    <div id="bar">
+      <label>选择文件：<select id="sel"></select></label>
+      <button id="btnLoad">打开预览</button>
+      <span style="color:#909399;font-size:12px">
+        docx/pptx：连续滚动 + 缩放 + 跳页 + 查找；xlsx：工作表标签 + 缩放滑杆；pdf：浏览器原生（Range 流式）
+      </span>
+    </div>
+    <div id="meta"></div>
+
+    <div id="nav" style="display:none">
+      <button id="btnPrev">◀ 上一页</button>
+      <span id="pageInfo" style="font-size:13px;color:#606266">1 / 1</span>
+      <button id="btnNext">下一页 ▶</button>
+      <input id="jumpTo" type="number" min="1" placeholder="跳页" style="width:72px" />
+      <button id="btnJump">跳</button>
+      <span style="margin-left:12px">缩放</span>
+      <button id="btnZoomOut">−</button>
+      <span id="scaleInfo" class="pct">100%</span>
+      <button id="btnZoomIn">+</button>
+      <button id="btnFitWidth">适应宽度</button>
+      <button id="btnFitPage">适应页面</button>
+      <span id="findBox" style="display:none;margin-left:12px">
+        查找 <input id="findText" placeholder="输入文本" style="width:130px" />
+        <button id="btnFind">查找</button>
+        <button id="btnFindNext">下一个</button>
+        <button id="btnFindPrev">上一个</button>
+        <span id="findHits" style="font-size:12px;color:#909399"></span>
+      </span>
+    </div>
+
+    <div id="stage"></div>
+    <script type="module" src="/preview-demo.js"></script>
+  </body>
+</html>

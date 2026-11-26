@@ -1,0 +1,13 @@
+<Project>
+
+  <!-- 解决方案级统一属性。对 net8.0 / netstandard2.0 / net472 均安全。 -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;NU1701</NoWarn>
+    <Authors>SharePoint Monitoring Team</Authors>
+    <Product>SharePoint 2019 监测预警与分 Site 部署决策系统</Product>
+  </PropertyGroup>
+
+</Project>

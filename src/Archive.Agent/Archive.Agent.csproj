@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Archive Agent：按设计文档 5.1 / 29.2 定稿，目标框架 .NET Framework 4.7.2，
+    以 Windows Service 形态部署在 SharePoint Farm 服务器，负责冷文档归档、占位快捷方式与按需还原。
+    可在 .NET Framework 4.8 运行时上运行（4.x 为就地更新）。
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Archive.Agent</RootNamespace>
+    <AssemblyName>Archive.Agent</AssemblyName>
+    <Nullable>annotations</Nullable>
+    <SharePointSomReferencePath Condition="'$(SharePointSomReferencePath)' == ''">C:\Program Files\Common Files\microsoft shared\Web Server Extensions\16\ISAPI</SharePointSomReferencePath>
+    <!--
+      SHAREPOINT_SOM 编译符号：在真实 SharePoint Farm 服务器上构建时定义，
+      用于启用对 Microsoft.SharePoint.dll 服务器对象模型的真实调用。
+      开发/CI 环境默认不定义，使用本地文件系统模拟网关，保证可编译可测试。
+    -->
+    <DefineConstants Condition="'$(EnableSharePointSom)' == 'true'">$(DefineConstants);SHAREPOINT_SOM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(EnableSharePointSom)' == 'true'">
+    <Reference Include="Microsoft.SharePoint">
+      <HintPath>$(SharePointSomReferencePath)\Microsoft.SharePoint.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Archive.Core\Archive.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="archiveagent.config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
